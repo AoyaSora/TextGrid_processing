@@ -1,0 +1,166 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0 
+xmax = 100 
+tiers? <exists> 
+size = 3 
+item []: 
+    item [1]:
+        class = "IntervalTier" 
+        name = "utterance" 
+        xmin = 0 
+        xmax = 100 
+        intervals: size = 17 
+        intervals [1]:
+            xmin = 0 
+            xmax = 4.42819018904824 
+            text = "" 
+        intervals [2]:
+            xmin = 4.42819018904824 
+            xmax = 13.301316003911342 
+            text = "これはただの発話です" 
+        intervals [3]:
+            xmin = 13.301316003911342 
+            xmax = 20.175990058670145 
+            text = "" 
+        intervals [4]:
+            xmin = 20.175990058670145 
+            xmax = 25.214410853976535 
+            text = "これは発話とスピーチラフが続く発話の発話部です" 
+        intervals [5]:
+            xmin = 25.214410853976535 
+            xmax = 30.770106747066496 
+            text = "{SL:これは，発話とエスエルのエスエルの部分です}" 
+        intervals [6]:
+            xmin = 30.770106747066496 
+            xmax = 35.77320322685789 
+            text = "" 
+        intervals [7]:
+            xmin = 35.77320322685789 
+            xmax = 38.29821952411995 
+            text = "{SL:これは}" 
+        intervals [8]:
+            xmin = 38.29821952411995 
+            xmax = 40.89620681225554 
+            text = "エスエルと発話の続く部分です" 
+        intervals [9]:
+            xmin = 40.89620681225554 
+            xmax = 45.092955508474574 
+            text = "" 
+        intervals [10]:
+            xmin = 45.092955508474574 
+            xmax = 47.71673321382008 
+            text = "{SL:エスエルと}" 
+        intervals [11]:
+            xmin = 47.71673321382008 
+            xmax = 53.19249103650587 
+            text = "発話と" 
+        intervals [12]:
+            xmin = 53.19249103650587 
+            xmax = 55.43075700782269 
+            text = "{SL:エスエルの並び}" 
+        intervals [13]:
+            xmin = 55.43075700782269 
+            xmax = 62.49806470013038 
+            text = "" 
+        intervals [14]:
+            xmin = 62.49806470013038 
+            xmax = 66.09527786831812 
+            text = "{SL:エスエルと空白エスエルのテスト}" 
+        intervals [15]:
+            xmin = 66.09527786831812 
+            xmax = 72.7301377118644 
+            text = "" 
+        intervals [16]:
+            xmin = 72.7301377118644 
+            xmax = 77.7943489243807 
+            text = "{SL:2つ目}" 
+        intervals [17]:
+            xmin = 77.7943489243807 
+            xmax = 100 
+            text = "" 
+    item [2]:
+        class = "IntervalTier" 
+        name = "laugh" 
+        xmin = 0 
+        xmax = 100 
+        intervals: size = 17 
+        intervals [1]:
+            xmin = 0 
+            xmax = 4.42819018904824 
+            text = "1" 
+        intervals [2]:
+            xmin = 4.42819018904824 
+            xmax = 13.301316003911342 
+            text = "2" 
+        intervals [3]:
+            xmin = 13.301316003911342 
+            xmax = 20.175990058670145 
+            text = "3" 
+        intervals [4]:
+            xmin = 20.175990058670145 
+            xmax = 25.214410853976535 
+            text = "4" 
+        intervals [5]:
+            xmin = 25.214410853976535 
+            xmax = 30.770106747066496 
+            text = "{SL:5}" 
+        intervals [6]:
+            xmin = 30.770106747066496 
+            xmax = 35.77320322685789 
+            text = "6" 
+        intervals [7]:
+            xmin = 35.77320322685789 
+            xmax = 38.29821952411995 
+            text = "{SL:7}" 
+        intervals [8]:
+            xmin = 38.29821952411995 
+            xmax = 40.89620681225554 
+            text = "8" 
+        intervals [9]:
+            xmin = 40.89620681225554 
+            xmax = 45.092955508474574 
+            text = "9" 
+        intervals [10]:
+            xmin = 45.092955508474574 
+            xmax = 47.71673321382008 
+            text = "{SL:10}" 
+        intervals [11]:
+            xmin = 47.71673321382008 
+            xmax = 53.19249103650587 
+            text = "11" 
+        intervals [12]:
+            xmin = 53.19249103650587 
+            xmax = 55.43075700782269 
+            text = "{SL:12}" 
+        intervals [13]:
+            xmin = 55.43075700782269 
+            xmax = 62.49806470013038 
+            text = "13" 
+        intervals [14]:
+            xmin = 62.49806470013038 
+            xmax = 66.09527786831812 
+            text = "{SL:14}" 
+        intervals [15]:
+            xmin = 66.09527786831812 
+            xmax = 72.7301377118644 
+            text = "15" 
+        intervals [16]:
+            xmin = 72.7301377118644 
+            xmax = 77.7943489243807 
+            text = "{SL:16}" 
+        intervals [17]:
+            xmin = 77.7943489243807 
+            xmax = 100 
+            text = "17" 
+    item [3]:
+        class = "IntervalTier" 
+        name = "call" 
+        xmin = 0 
+        xmax = 100 
+        intervals: size = 1 
+        intervals [1]:
+            xmin = 0 
+            xmax = 100 
+            text = "" 
