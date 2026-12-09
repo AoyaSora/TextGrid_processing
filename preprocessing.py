@@ -59,23 +59,19 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
     for i,interval in enumerate(utterance_tier):
             # 最後のインターバル以外
             if i + 1 < len(utterance_tier):
-                # intervalのテキストを取得 ""のときにNoneとしてSLが含まれているかどうかの判定でFalseを出力したい
-                if interval.text != "":
-                     interval_text = interval.text
-                else:
-                     interval_text = None
+                i_interval  = utterance_tier[i]
+                # intervalのテキストを取得
+                interval_text = i_interval.text
                 # interval_text = interval.text if interval.text else None
                 # 次のintervalを取得
                 next_interval = utterance_tier[i + 1]
-                if next_interval.text != "":
-                     next_interval_text = next_interval.text
-                else:
-                     next_interval_text = None
+                next_interval_text = next_interval.text
+
                 # next_interval_text = next_interval.text if next_interval.text else None
                 print(interval_text)
                 print(next_interval_text)
                 # intervalまたは，next_intervalにSLタグが含まれている場合，intervalとnext_intervalを結合する
-                if ((interval_text and next_interval_text.startswith(remove_tag_start)) or (interval_text.startswith(remove_tag_start) and next_interval_text)):
+                if (()and(next_interval_text!="" and next_interval_text.startswith(remove_tag_start)) or (interval_text !="" and interval_text.startswith(remove_tag_start))):
                     # # テキストの処理
                     # # remove_tag_startとremove_tag_endの長さを取得
                     # remove_head = len(remove_tag_start)
@@ -91,12 +87,12 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
                     marged_text = interval_text + next_interval_text
                     print("marged:",marged_text)
                     # marged_textGridにテキスト，start_time, end_timeを指定してintervalを追加
-                    new_interval = tgt.core.Interval(start_time=interval.start_time, end_time=next_interval.end_time, text=f"{marged_text}")
+                    new_interval = tgt.core.Interval(start_time=i_interval.start_time, end_time=next_interval.end_time, text=f"{marged_text}")
                     # intervalを追加
                     marged_textGrid.add_interval(new_interval)
                 # print(f"now_interval:{interval},  next_interval:{next_interval}")
                 else:
-                    marged_textGrid.add_interval(interval)
+                    marged_textGrid.add_interval(i_interval)
                     # print(f"There no next interval. now_interval:{interval}")
     # # 発話とSLを結合したtextGrid層を返す
     return marged_textGrid
@@ -106,7 +102,7 @@ if __name__ == '__main__':
     import tgt
     import re
     filename = "./test_SL_merge.TextGrid"
-    tier_name = "laugh"
+    tier_name = "utterance"
     # 結合するため，include_empty_interval=Trueで空のインターバルを取得する
     textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
     marged_tier = marge_SL_utterance(utterance_tier=textGrid.get_tier_by_name(name=tier_name), remove_tag_start="{SL:", remove_tag_end="}")
