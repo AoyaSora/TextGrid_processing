@@ -2,6 +2,11 @@
 Preprocessing functions for Japanese text.
 これはTextGridをMeCabで形態素解析するための前処理関数群です．
 
+function: remove_tags_exclusive_sl(textGrid)
+argument: textGrid: str: すべてのタグを含むtextGrid
+process : 正規表現を用いて，sentenceからSL以外のタグを削除する．
+return  : textgrid_with_sl: str: textGridからSL以外のタグを削除した発話
+
 function: marge_SL_utterance(textGrid)
 argument: textGrid: tgt.TextGrid: tgtライブラリで読み込んだTextGridオブジェクト
 process : 発話とSLのインターバルが隣接している箇所を結合する．
@@ -12,10 +17,6 @@ argument: textGrid: tgt.TextGrid: tgtライブラリで読み込んだTextGrid�
 process : 発話が書かれているutterance層のインターバルを1つずつ取り出し，そのテキストをsentence_listに格納する．
 return  : sentence_list
 
-function: remove_tags_exclusive_sl(sentence)
-argument: sentence: str: すべてのタグを含む文字列
-process : 正規表現を用いて，sentenceからSL以外のタグを削除する
-return  : sentence_with_sl: str: sentenceからSL以外のタグを削除した発話
 
 # 一旦1文で関数を作っておく sl_numは文の何文字目にSLがあるかを示す．
 function: get_overall_sentence_and_sl_num(sentence)
@@ -82,7 +83,14 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
     # # 発話とSLを結合したtextGrid層を返す
     return marged_tier,each_loop_textgrid
 
+def remove_tags_exclusive_sl(textgrid, taget_tier, remove_taglist):
+    print("hello")
 
+# def TextGrid_to_sentence_list(textGrid, taget_tier):
+#     intervals = textGrid.get_tier_by_name(name=taget_tier)
+#     for i,interval in enumerate(intervals):
+#         if 
+    
 
 # main関数
 if __name__ == '__main__':
