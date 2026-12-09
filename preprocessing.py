@@ -34,19 +34,19 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
     is_marged_flag = True
     j = 0
 
-    test_textgrid = tgt.core.TextGrid()
+    each_loop_textgrid = tgt.core.TextGrid()
 
     while is_marged_flag:
-        print(j)
+        # print(j)
         if j != 0:
             target_tier = marged_tier
         marged_tier = tgt.core.IntervalTier(start_time=utterance_tier.start_time, end_time=utterance_tier.end_time, name="utterance")
         
         is_marged_flag = False
         i = 0
-        print(f"length of target: {len(target_tier)}")
+        # print(f"length of target: {len(target_tier)}")
         while i < len(target_tier):
-            print(f"i: {i}")
+            # print(f"i: {i}")
             # 最後のインターバル以外
             if i + 1 < len(target_tier):
                 # interval
@@ -74,14 +74,16 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
                     marged_tier.add_interval(interval)
             else:
                 marged_tier.add_interval(target_tier[i])
-                print(f"There no next interval. now_interval:{interval}")
+                # print(f"There no next interval. now_interval:{interval}")
             i += 1
-        test_textgrid.add_tier(marged_tier)
+        each_loop_textgrid.add_tier(marged_tier)
 
         j += 1
     # # 発話とSLを結合したtextGrid層を返す
-    return marged_tier,test_textgrid
-        
+    return marged_tier,each_loop_textgrid
+
+
+
 # main関数
 if __name__ == '__main__':
     import tgt
@@ -89,12 +91,12 @@ if __name__ == '__main__':
     filename = "./test_SL_merge.TextGrid"
     tier_name = "utterance"
     # 結合するため，include_empty_interval=Trueで空のインターバルを取得する
-    textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
-    marged_tier, testGrid = marge_SL_utterance(utterance_tier=textGrid.get_tier_by_name(name=tier_name), remove_tag_start="{SL:", remove_tag_end="}")
+    marged_textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
+    marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=marged_textGrid.get_tier_by_name(name=tier_name), remove_tag_start="{SL:", remove_tag_end="}")
 
-    textGrid.add_tier(marged_tier)
-    tgt.io.write_to_file(textGrid, f"./marge_SL_uttrance_result.TextGrid")
-    tgt.io.write_to_file(testGrid, f"./marge_SL_uttrance_test.TextGrid")
+    marged_textGrid.add_tier(marged_tier)
+    tgt.io.write_to_file(marged_textGrid, f"./marge_SL_uttrance_result.TextGrid")
+    tgt.io.write_to_file(each_loop_Grid, f"./marge_SL_uttrance_test.TextGrid")
 
     # print(marged_tier)
 
