@@ -2,7 +2,7 @@
 Preprocessing functions for Japanese text.
 これはTextGridをMeCabで形態素解析するための前処理関数群です．
 
-function: remove_tags_exclusive_sl(textGrid)
+function: remove_tags(textGrid)
 argument: textGrid: str: すべてのタグを含むtextGrid
 process : 正規表現を用いて，sentenceからSL以外のタグを削除する．
 return  : textgrid_with_sl: str: textGridからSL以外のタグを削除した発話
@@ -83,8 +83,14 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
     # # 発話とSLを結合したtextGrid層を返す
     return marged_tier,each_loop_textgrid
 
-def remove_tags_exclusive_sl(textgrid, taget_tier, remove_taglist):
-    print("hello")
+def remove_tags(textgrid, target_tier_name, simple_tag, complex_tag):
+    target_tier = textgrid.get_tier_by_name(name=target_tier_name)
+
+    # remove simple tags by .replace("") function
+    
+    # remove complex_tags by =^ω^=
+
+    return removed_tags_textGrid
 
 # def TextGrid_to_sentence_list(textGrid, taget_tier):
 #     intervals = textGrid.get_tier_by_name(name=taget_tier)
@@ -96,15 +102,23 @@ def remove_tags_exclusive_sl(textgrid, taget_tier, remove_taglist):
 if __name__ == '__main__':
     import tgt
     import re
-    filename = "./test_SL_merge.TextGrid"
-    tier_name = "utterance"
-    # 結合するため，include_empty_interval=Trueで空のインターバルを取得する
-    marged_textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
-    marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=marged_textGrid.get_tier_by_name(name=tier_name), remove_tag_start="{SL:", remove_tag_end="}")
 
-    marged_textGrid.add_tier(marged_tier)
-    tgt.io.write_to_file(marged_textGrid, f"./marge_SL_uttrance_result.TextGrid")
-    tgt.io.write_to_file(each_loop_Grid, f"./marge_SL_uttrance_test.TextGrid")
+    # marge_SL function
+    # filename = "./test_SL_merge.TextGrid"
+    # tier_name = "utterance"
+    # # 結合するため，include_empty_interval=Trueで空のインターバルを取得する
+    # marged_textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
+    # marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=marged_textGrid.get_tier_by_name(name=tier_name), remove_tag_start="{SL:", remove_tag_end="}")
 
-    # print(marged_tier)
+    # marged_textGrid.add_tier(marged_tier)
+    # tgt.io.write_to_file(marged_textGrid, f"./marge_SL_uttrance_result.TextGrid")
+    # tgt.io.write_to_file(each_loop_Grid, f"./marge_SL_uttrance_test.TextGrid")
+
+
+    # remove tags function
+    remove_simple_tags = ["<p>","{laugh}"]
+    # these tags include text in tag, so decide the start and end chars of tag
+    remove_complex_tags = (["(?", ")"], ["(name", ")"])
+    print(remove_simple_tags[0])
+    print(remove_complex_tags[0][1])
 
