@@ -69,13 +69,11 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
                     marged_tier.add_interval(new_interval)
                     i += 1
                     is_marged_flag = True
-                    # print(f"inIF:{i}")
-                    # print(f"now_interval:{interval},  next_interval:{next_interval}")
                 else:
                     marged_tier.add_interval(interval)
             else:
+                # There is the end of interval
                 marged_tier.add_interval(target_tier[i])
-                # print(f"There no next interval. now_interval:{interval}")
             i += 1
         each_loop_textgrid.add_tier(marged_tier)
 
@@ -83,14 +81,23 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
     # # 発話とSLを結合したtextGrid層を返す
     return marged_tier,each_loop_textgrid
 
-def remove_tags(textgrid, target_tier_name, simple_tag, complex_tag):
-    target_tier = textgrid.get_tier_by_name(name=target_tier_name)
+def remove_tags(textgrid, target_tier_name: str, simple_tag=[], complex_tag=[]):
+    original_tier = textgrid.get_tier_by_name(name=target_tier_name)
+    # make a new tier 
+    removed_tags_tier = tgt.core.IntervalTier(start_time=original_tier.start_time, end_time=original_tier.end_time, name=target_tier_name)
+    for interval in original_tier:
+        text = interval.text
+        # 再帰的にやらなきゃいけない(ex.(? (name ))があった場合の処理)
+        # remove simple tags by .replace("") function
 
-    # remove simple tags by .replace("") function
-    
-    # remove complex_tags by =^ω^=
+        # remove complex_tags by =^ω^=
+        text = text + "hello"
+        # specify the interval's text
+        new_interval = tgt.core.Interval(start_time=interval.start_time, end_time=interval.end_time, text=text)
+        removed_tags_tier.add_interval(new_interval)
 
-    return removed_tags_textGrid
+    # return
+    return removed_tags_tier
 
 # def TextGrid_to_sentence_list(textGrid, taget_tier):
 #     intervals = textGrid.get_tier_by_name(name=taget_tier)
@@ -104,10 +111,10 @@ if __name__ == '__main__':
     import re
 
     # marge_SL function
-    # filename = "./test_SL_merge.TextGrid"
-    # tier_name = "utterance"
+    filename = "./test_SL_merge.TextGrid"
+    tier_name = "utterance"
     # # 結合するため，include_empty_interval=Trueで空のインターバルを取得する
-    # marged_textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
+    marged_textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
     # marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=marged_textGrid.get_tier_by_name(name=tier_name), remove_tag_start="{SL:", remove_tag_end="}")
 
     # marged_textGrid.add_tier(marged_tier)
@@ -122,3 +129,5 @@ if __name__ == '__main__':
     print(remove_simple_tags[0])
     print(remove_complex_tags[0][1])
 
+    add_hello = remove_tags(textgrid=marged_textGrid, target_tier_name=tier_name)
+    print(add_hello)
