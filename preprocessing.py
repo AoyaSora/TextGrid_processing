@@ -112,7 +112,11 @@ def TextGrid_to_sentence_list(textGrid, taget_tier):
             # print(text)
             sentence_list.append(text)
     return sentence_list
-    
+
+
+def get_overall_sentence_and_sl_num(sentence_list):
+    # make sentence file and sl numbers of word
+    return 
 
 # main関数
 if __name__ == '__main__':
@@ -155,8 +159,9 @@ if __name__ == '__main__':
     tier_name = "utterance"
     sl_marged_textGrid = tgt.io.read_textgrid(filename=filename, encoding='utf-8', include_empty_intervals=True)
     setence_list = TextGrid_to_sentence_list(textGrid=sl_marged_textGrid, taget_tier=tier_name)
-    print(setence_list)
 
+    with open("test_sentences.txt","w", encoding="utf-8") as f:
+        for line in setence_list:
+            f.write(line + "\n")
 
     # --------------- make full sentence and sl exitst number in sentence --------------- # 
-    
