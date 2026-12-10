@@ -119,14 +119,10 @@ if __name__ == '__main__':
     # marge_SL function
     filename = "./test_SL_merge.TextGrid"
     tier_name = "utterance"
+
+    
     # # 結合するため，include_empty_interval=Trueで空のインターバルを取得する
-    marged_textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
-    # marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=marged_textGrid.get_tier_by_name(name=tier_name), remove_tag_start="{SL:", remove_tag_end="}")
-
-    # marged_textGrid.add_tier(marged_tier)
-    # tgt.io.write_to_file(marged_textGrid, f"./marge_SL_uttrance_result.TextGrid")
-    # tgt.io.write_to_file(each_loop_Grid, f"./marge_SL_uttrance_test.TextGrid")
-
+    original_textgrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
 
     # remove tags function
     remove_simple_tags = ["<P>","{laugh}","{cough}","{breath}"]
@@ -134,7 +130,17 @@ if __name__ == '__main__':
     remove_complex_tags = (["(? ", ")"], ["(name ", ")"], ["(cough ", ")"], ["(N ", ")"])
     # print(remove_simple_tags[0])
     # print(remove_complex_tags[0][1])
-    remove_tag_tier = remove_tags(textgrid=marged_textGrid, target_tier_name=tier_name, simple_tags=remove_simple_tags, complex_tags=remove_complex_tags)
-    remove_textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
+    remove_tag_tier = remove_tags(textgrid=original_textgrid, target_tier_name=tier_name, simple_tags=remove_simple_tags, complex_tags=remove_complex_tags)
+    remove_textGrid = tgt.core.TextGrid()
     remove_textGrid.add_tier(remove_tag_tier)
     tgt.io.write_to_file(remove_textGrid, f"./remove_tags_test.TextGrid")
+
+
+    # marge SL tier
+    marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=remove_textGrid.get_tier_by_name(name=tier_name), remove_tag_start="{SL:", remove_tag_end="}")
+
+    original_textgrid.add_tier(marged_tier)
+    tgt.io.write_to_file(original_textgrid, f"./marge_SL_uttrance_result.TextGrid")
+    # tgt.io.write_to_file(each_loop_Grid, f"./marge_SL_uttrance_test.TextGrid")
+
+
