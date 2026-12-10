@@ -1,5 +1,6 @@
-# TextGrid_processing
-
+# TextGrid_preprocessing
+## What wanna 
+TextGrid with tags -> plain sentence list and sl number what where is the sl character in sentence.
 ## How to treat TextGrid in Python
 Read [TextGirdTools API](https://textgridtools.readthedocs.io/en/stable/api.html).
 ### In my code

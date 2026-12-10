@@ -27,8 +27,8 @@ return  : overall_sentence: str: タグを含まない文字列
 """
 
 # 発話とSLのインターバルが隣接している箇所を結合する
-# 引数をuttrance_textGridと削除タグにする?
-def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
+# 引数をutterance_textGridと削除タグにする?
+def marge_SL_utterance(utterance_tier, marge_tag_start, marge_tag_end):
     
     # 再帰的に結合を繰り返す
     target_tier = utterance_tier
@@ -58,11 +58,8 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
                 next_interval_text = next_interval.text
 
                 # intervalまたは，next_intervalにSLタグが含まれている場合，intervalとnext_intervalを結合する
-                if ((interval_text != "" and next_interval_text.startswith(remove_tag_start)) or (interval_text.startswith(remove_tag_start) and next_interval_text != "")):
+                if ((interval_text != "" and next_interval_text.startswith(marge_tag_start)) or (interval_text.startswith(marge_tag_start) and next_interval_text != "")):
                     marged_text = interval_text + next_interval_text
-                    # print(interval)
-                    # print(next_interval)
-                    # print(f"marged:{marged_text}, start:{interval.start_time}, end:{next_interval.end_time}")
                     # marged_tierにテキスト，start_time, end_timeを指定してintervalを追加
                     new_interval = tgt.core.Interval(start_time=interval.start_time, end_time=next_interval.end_time, text=f"{marged_text}")
                     # intervalを追加
@@ -92,7 +89,7 @@ def remove_tags(textgrid, target_tier_name, simple_tags, complex_tags):
         for tag in simple_tags:
         # print(f"original:{text}")
             text = text.replace(tag,"") 
-        # remove complex_tags by =^ω^=
+        # remove complex_tags what text is in the tag
         for tag in complex_tags:
             text = text.replace(tag[0],"")
             text = text.replace(tag[1],"")
@@ -105,10 +102,16 @@ def remove_tags(textgrid, target_tier_name, simple_tags, complex_tags):
     # return
     return removed_tags_tier
 
-# def TextGrid_to_sentence_list(textGrid, taget_tier):
-#     intervals = textGrid.get_tier_by_name(name=taget_tier)
-#     for i,interval in enumerate(intervals):
-#         if 
+def TextGrid_to_sentence_list(textGrid, taget_tier):
+    # return list
+    sentence_list = []
+    intervals = textGrid.get_tier_by_name(name=taget_tier)
+    for interval in intervals:
+        text = interval.text
+        if text != "":
+            # print(text)
+            sentence_list.append(text)
+    return sentence_list
     
 
 # main関数
@@ -116,31 +119,44 @@ if __name__ == '__main__':
     import tgt
     import re
 
+    # --------------- remove tags --------------- #
+    
     # marge_SL function
     filename = "./test_SL_merge.TextGrid"
     tier_name = "utterance"
 
-    
     # # 結合するため，include_empty_interval=Trueで空のインターバルを取得する
     original_textgrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
 
     # remove tags function
     remove_simple_tags = ["<P>","{laugh}","{cough}","{breath}"]
-    # these tags include text in tag, so decide the start and end chars of tag
     remove_complex_tags = (["(? ", ")"], ["(name ", ")"], ["(cough ", ")"], ["(N ", ")"])
-    # print(remove_simple_tags[0])
-    # print(remove_complex_tags[0][1])
     remove_tag_tier = remove_tags(textgrid=original_textgrid, target_tier_name=tier_name, simple_tags=remove_simple_tags, complex_tags=remove_complex_tags)
     remove_textGrid = tgt.core.TextGrid()
     remove_textGrid.add_tier(remove_tag_tier)
     tgt.io.write_to_file(remove_textGrid, f"./remove_tags_test.TextGrid")
+    
 
-
+    # --------------- marge SL interval --------------- #
+    
     # marge SL tier
-    marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=remove_textGrid.get_tier_by_name(name=tier_name), remove_tag_start="{SL:", remove_tag_end="}")
+    filename = "./remove_tags_test.TextGrid"
+    tier_name = "utterance"
+    remove_textGrid = tgt.io.read_textgrid(filename=filename, encoding='utf-8', include_empty_intervals=True)
+    marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=remove_textGrid.get_tier_by_name(name=tier_name), marge_tag_start="{SL:", marge_tag_end="}")
+    marge_sl_textGrid = tgt.core.TextGrid()
+    marge_sl_textGrid.add_tier(marged_tier)
+    tgt.io.write_to_file(marge_sl_textGrid, f"./marge_SL_utterance_result.TextGrid")
+    # tgt.io.write_to_file(each_loop_Grid, f"./margeå_SL_utterance_test.TextGrid")
 
-    original_textgrid.add_tier(marged_tier)
-    tgt.io.write_to_file(original_textgrid, f"./marge_SL_uttrance_result.TextGrid")
-    # tgt.io.write_to_file(each_loop_Grid, f"./marge_SL_uttrance_test.TextGrid")
+
+    # ---------------  TextGrid to sentence --------------- #
+    filename = "./marge_SL_utterance_result.TextGrid"
+    tier_name = "utterance"
+    sl_marged_textGrid = tgt.io.read_textgrid(filename=filename, encoding='utf-8', include_empty_intervals=True)
+    setence_list = TextGrid_to_sentence_list(textGrid=sl_marged_textGrid, taget_tier=tier_name)
+    print(setence_list)
 
 
+    # --------------- make full sentence and sl exitst number in sentence --------------- # 
+    
