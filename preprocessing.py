@@ -81,19 +81,25 @@ def marge_SL_utterance(utterance_tier, remove_tag_start, remove_tag_end):
     # # 発話とSLを結合したtextGrid層を返す
     return marged_tier,each_loop_textgrid
 
-def remove_tags(textgrid, target_tier_name: str, simple_tag=[], complex_tag=[]):
+def remove_tags(textgrid, target_tier_name, simple_tags, complex_tags):
     original_tier = textgrid.get_tier_by_name(name=target_tier_name)
     # make a new tier 
     removed_tags_tier = tgt.core.IntervalTier(start_time=original_tier.start_time, end_time=original_tier.end_time, name=target_tier_name)
     for interval in original_tier:
         text = interval.text
-        # 再帰的にやらなきゃいけない(ex.(? (name ))があった場合の処理)
+        # 再帰的にやらなきゃいけない?(ex.(? (name ))があった場合の処理)
         # remove simple tags by .replace("") function
-
+        for tag in simple_tags:
+        # print(f"original:{text}")
+            text = text.replace(tag,"") 
         # remove complex_tags by =^ω^=
-        text = text + "hello"
+        for tag in complex_tags:
+            text = text.replace(tag[0],"")
+            text = text.replace(tag[1],"")
+
         # specify the interval's text
         new_interval = tgt.core.Interval(start_time=interval.start_time, end_time=interval.end_time, text=text)
+        # print(new_interval)
         removed_tags_tier.add_interval(new_interval)
 
     # return
@@ -123,11 +129,12 @@ if __name__ == '__main__':
 
 
     # remove tags function
-    remove_simple_tags = ["<p>","{laugh}"]
+    remove_simple_tags = ["<P>","{laugh}","{cough}","{breath}"]
     # these tags include text in tag, so decide the start and end chars of tag
-    remove_complex_tags = (["(?", ")"], ["(name", ")"])
-    print(remove_simple_tags[0])
-    print(remove_complex_tags[0][1])
-
-    add_hello = remove_tags(textgrid=marged_textGrid, target_tier_name=tier_name)
-    print(add_hello)
+    remove_complex_tags = (["(? ", ")"], ["(name ", ")"], ["(cough ", ")"], ["(N ", ")"])
+    # print(remove_simple_tags[0])
+    # print(remove_complex_tags[0][1])
+    remove_tag_tier = remove_tags(textgrid=marged_textGrid, target_tier_name=tier_name, simple_tags=remove_simple_tags, complex_tags=remove_complex_tags)
+    remove_textGrid = tgt.io.read_textgrid(filename=filename,encoding='utf-8', include_empty_intervals=True)
+    remove_textGrid.add_tier(remove_tag_tier)
+    tgt.io.write_to_file(remove_textGrid, f"./remove_tags_test.TextGrid")

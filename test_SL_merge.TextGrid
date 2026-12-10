@@ -11,77 +11,133 @@ item []:
         name = "utterance" 
         xmin = 0 
         xmax = 100 
-        intervals: size = 18 
+        intervals: size = 32 
         intervals [1]:
             xmin = 0 
             xmax = 1.1556197032794813 
             text = "発話" 
         intervals [2]:
             xmin = 1.1556197032794813 
-            xmax = 4.42819018904824 
+            xmax = 2.08112966775026 
             text = "" 
         intervals [3]:
+            xmin = 2.08112966775026 
+            xmax = 3.720917668756232 
+            text = "これは(name 名前タグ)と(N 一応Nタグ)がある箇所" 
+        intervals [4]:
+            xmin = 3.720917668756232 
+            xmax = 4.42819018904824 
+            text = "" 
+        intervals [5]:
             xmin = 4.42819018904824 
             xmax = 13.301316003911342 
             text = "これはただの発話です" 
-        intervals [4]:
+        intervals [6]:
             xmin = 13.301316003911342 
+            xmax = 13.67044216134652 
+            text = "" 
+        intervals [7]:
+            xmin = 13.67044216134652 
+            xmax = 14.55681405378218 
+            text = "ここは(cough 咳)があるとこ" 
+        intervals [8]:
+            xmin = 14.55681405378218 
+            xmax = 15 
+            text = "" 
+        intervals [9]:
+            xmin = 15 
+            xmax = 17.39320410957628 
+            text = "{laugh}" 
+        intervals [10]:
+            xmin = 17.39320410957628 
+            xmax = 18.3903724885664 
+            text = "" 
+        intervals [11]:
+            xmin = 18.3903724885664 
+            xmax = 19.431859462178302 
+            text = "{laugh}" 
+        intervals [12]:
+            xmin = 19.431859462178302 
             xmax = 20.175990058670145 
             text = "" 
-        intervals [5]:
+        intervals [13]:
             xmin = 20.175990058670145 
             xmax = 25.214410853976535 
             text = "これは発話とスピーチラフが続く発話の発話部です" 
-        intervals [6]:
+        intervals [14]:
             xmin = 25.214410853976535 
             xmax = 30.770106747066496 
             text = "{SL:これは，発話とエスエルのエスエルの部分です}" 
-        intervals [7]:
+        intervals [15]:
             xmin = 30.770106747066496 
+            xmax = 31.59881355977069 
+            text = "" 
+        intervals [16]:
+            xmin = 31.59881355977069 
+            xmax = 33.57099102044003 
+            text = "発話の中に<P>ポーズがある" 
+        intervals [17]:
+            xmin = 33.57099102044003 
             xmax = 35.77320322685789 
             text = "" 
-        intervals [8]:
+        intervals [18]:
             xmin = 35.77320322685789 
             xmax = 38.29821952411995 
             text = "{SL:これは}" 
-        intervals [9]:
+        intervals [19]:
             xmin = 38.29821952411995 
             xmax = 40.89620681225554 
             text = "エスエルと発話の続く部分です" 
-        intervals [10]:
+        intervals [20]:
             xmin = 40.89620681225554 
+            xmax = 42.21311697168772 
+            text = "" 
+        intervals [21]:
+            xmin = 42.21311697168772 
+            xmax = 43.36540043185408 
+            text = "{cough}" 
+        intervals [22]:
+            xmin = 43.36540043185408 
             xmax = 45.092955508474574 
             text = "" 
-        intervals [11]:
+        intervals [23]:
             xmin = 45.092955508474574 
             xmax = 47.71673321382008 
             text = "{SL:エスエルと}" 
-        intervals [12]:
+        intervals [24]:
             xmin = 47.71673321382008 
             xmax = 53.19249103650587 
             text = "発話と" 
-        intervals [13]:
+        intervals [25]:
             xmin = 53.19249103650587 
             xmax = 55.43075700782269 
             text = "{SL:エスエルの並び}" 
-        intervals [14]:
+        intervals [26]:
             xmin = 55.43075700782269 
             xmax = 62.49806470013038 
             text = "" 
-        intervals [15]:
+        intervals [27]:
             xmin = 62.49806470013038 
             xmax = 66.09527786831812 
             text = "{SL:エスエルと空白エスエルのテスト}" 
-        intervals [16]:
+        intervals [28]:
             xmin = 66.09527786831812 
             xmax = 72.7301377118644 
             text = "" 
-        intervals [17]:
+        intervals [29]:
             xmin = 72.7301377118644 
             xmax = 77.7943489243807 
             text = "{SL:2つ目}" 
-        intervals [18]:
+        intervals [30]:
             xmin = 77.7943489243807 
+            xmax = 81.92157476700046 
+            text = "" 
+        intervals [31]:
+            xmin = 81.92157476700046 
+            xmax = 86.90741666195106 
+            text = "{breath}発話とbreath" 
+        intervals [32]:
+            xmin = 86.90741666195106 
             xmax = 100 
             text = "" 
     item [2]:
@@ -89,79 +145,11 @@ item []:
         name = "laugh" 
         xmin = 0 
         xmax = 100 
-        intervals: size = 18 
+        intervals: size = 1 
         intervals [1]:
             xmin = 0 
-            xmax = 1.1556197032794813 
-            text = "0" 
-        intervals [2]:
-            xmin = 1.1556197032794813 
-            xmax = 4.42819018904824 
-            text = "1" 
-        intervals [3]:
-            xmin = 4.42819018904824 
-            xmax = 13.301316003911342 
-            text = "2" 
-        intervals [4]:
-            xmin = 13.301316003911342 
-            xmax = 20.175990058670145 
-            text = "3" 
-        intervals [5]:
-            xmin = 20.175990058670145 
-            xmax = 25.214410853976535 
-            text = "4" 
-        intervals [6]:
-            xmin = 25.214410853976535 
-            xmax = 30.770106747066496 
-            text = "{SL:5}" 
-        intervals [7]:
-            xmin = 30.770106747066496 
-            xmax = 35.77320322685789 
-            text = "6" 
-        intervals [8]:
-            xmin = 35.77320322685789 
-            xmax = 38.29821952411995 
-            text = "{SL:7}" 
-        intervals [9]:
-            xmin = 38.29821952411995 
-            xmax = 40.89620681225554 
-            text = "8" 
-        intervals [10]:
-            xmin = 40.89620681225554 
-            xmax = 45.092955508474574 
-            text = "9" 
-        intervals [11]:
-            xmin = 45.092955508474574 
-            xmax = 47.71673321382008 
-            text = "{SL:10}" 
-        intervals [12]:
-            xmin = 47.71673321382008 
-            xmax = 53.19249103650587 
-            text = "11" 
-        intervals [13]:
-            xmin = 53.19249103650587 
-            xmax = 55.43075700782269 
-            text = "{SL:12}" 
-        intervals [14]:
-            xmin = 55.43075700782269 
-            xmax = 62.49806470013038 
-            text = "13" 
-        intervals [15]:
-            xmin = 62.49806470013038 
-            xmax = 66.09527786831812 
-            text = "{SL:14}" 
-        intervals [16]:
-            xmin = 66.09527786831812 
-            xmax = 72.7301377118644 
-            text = "15" 
-        intervals [17]:
-            xmin = 72.7301377118644 
-            xmax = 77.7943489243807 
-            text = "{SL:16}" 
-        intervals [18]:
-            xmin = 77.7943489243807 
             xmax = 100 
-            text = "17" 
+            text = "" 
     item [3]:
         class = "IntervalTier" 
         name = "call" 

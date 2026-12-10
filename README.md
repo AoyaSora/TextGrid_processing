@@ -1,6 +1,5 @@
 # TextGrid_processing
 
-
 ## How to treat TextGrid in Python
 Read [TextGirdTools API](https://textgridtools.readthedocs.io/en/stable/api.html).
 ### In my code
@@ -17,3 +16,21 @@ new_interval = tgt.core.Interval(start_time=..., end_time=..., text=...)
 # new_interval to new_tier
 new_tier.add_interval(new_interval)
 ```
+
+
+## remove_tags funtion
+### remove target
+The field of tags defined by "()", "{}" or "<>". 
+xxx is some words
+- (? xxx)
+- (cough xxx)
+- (N xxx)
+- (name xxx)
+- {laugh}
+- {cough}
+- {breath}
+- \<P>
+### how to remove
+1. ゴリ押し  
+{laugh},{couth},{breath}はstr.replace("")で無くす．
+(tag xxx)は"(tag"と")"を無くす
