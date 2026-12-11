@@ -120,16 +120,34 @@ def get_overall_sentence_and_sl_num(sentence_list):
     for i,sentence in enumerate(sentence_list):
         buf = ""
         # one sentence
-        for j in range(len(sentence)):
+        j = 0
+        # print(range(len(sentence) - 1))
+        while j < len(sentence):
             # c: character
+            # print(f"j:{j}")
             c = sentence[j]
             buf += c
-            print(f"c:{c}")
+            # print(f"c:{c}")
             if buf[-4:] == "{SL:":
                 # "{SL:"を消す
                 buf = buf[:-4]
-                print(f"buf:{buf}")
-                # 
+                # print(f"buf:{buf}")
+                # in SL tag loop
+                
+                while True:
+                    # print(f">>:{c}")
+                    j += 1
+                    c = sentence[j]
+                    if c == "}":
+                        break
+                    else:
+                        buf += c
+                # print(f"c=?:{c}, buf:{buf}")
+                # j += 1
+                # j -= 1
+            j += 1
+        print(f"buf:{buf}")
+            
 
 
 
