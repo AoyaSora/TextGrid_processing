@@ -115,56 +115,26 @@ def TextGrid_to_sentence_list(textGrid, taget_tier):
 
 
 def get_overall_sentence_and_sl_num(sentence_list):
-    # make sentence file and sl numbers of word
-    # plan_sentences = []
-    plan_sentences = [[] for _ in range(len(sentence_list))]
-    sl_appear_num = [[] for _ in range(len(sentence_list))]
-
-    # SLの情報をどう保持するか．
-    # 1.一文字ずつ保持．1,2,3,6,7,8,10みたいな
-    # 問題点: 連続しているのを保持するのがだるい．1-3, 6-8みたいなので保持した方がいい?
-    # 一旦何文字目にSLが含まれているかを1文字ずつ保持
-    for j,sentence in enumerate(sentence_list):
-        print(f"j:{j}")
-        print(f"sentence:{sentence}")
-        # i = 0
-        plan_i = 0
+    plane_sentences = []
+    sl_pos = [[] for _ in range(len(sentence_list))]
+    for i,sentence in enumerate(sentence_list):
         buf = ""
-        # 1 sentence
-        for i in range(len(sentence)):
-            c = sentence[i]
-            # print(f"c:{c}")
-            if c in ["{","S","L",":"]:
-                buf += c
-                # print(f"buf:{buf}")
-                # in SL tag
-                if buf == "{SL:":
-                    i += 1
-                    c = sentence[i]
-                    while c != "}":
-                        "".join([plan_sentences[j], c])
-                        # print(f"sentence:{sentence}")
-                        # print(f"SLの単語:{c}")
-                        sl_appear_num[j].append(plan_i)
-                        plan_i += 1
-                        i += 1
-                        # after process
-                        c = sentence[i]
-                        print(f"c:{c}, i:{i}, plan_i:{plan_i}")
-                    buf = ""
-                    # "}"の分
-                    i += 1
-            else:
-                print(f"plan_setence[j]:{plan_sentences[j]}")
-                "".join([plan_sentences[j], c])
-                print(f"plan_sentences:{plan_sentences[j]}")
-                # print(f"plan_iが増える時:{c}")
-                plan_i += 1
-            # end of sl tag           
-            i += 1
-            print(f"plan_i:{plan_i}")
-    return plan_sentences, sl_appear_num
+        # one sentence
+        for j in range(len(sentence)):
+            # c: character
+            c = sentence[j]
+            buf += c
+            print(f"c:{c}")
+            if buf[-4:] == "{SL:":
+                # "{SL:"を消す
+                buf = buf[:-4]
+                print(f"buf:{buf}")
+                # 
 
+
+
+    # return no SL tag sentences and sl_position
+    return plane_sentences, sl_pos
 # main関数
 if __name__ == '__main__':
     import tgt
