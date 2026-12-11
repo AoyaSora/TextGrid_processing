@@ -26,4 +26,4 @@ print(sentence[:4])
 sl_appear_num = [[] for _ in range(len(sentence))]
 sl_appear_num[0].append(1)
 sl_appear_num[0].append(2)
-print(sl_appear_num[0])
+print(sl_appear_num)

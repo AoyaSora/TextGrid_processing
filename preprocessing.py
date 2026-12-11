@@ -121,31 +121,31 @@ def get_overall_sentence_and_sl_num(sentence_list):
         buf = ""
         # one sentence
         j = 0
-        # print(range(len(sentence) - 1))
+        sl_index = 0
         while j < len(sentence):
             # c: character
-            # print(f"j:{j}")
             c = sentence[j]
+            if c not in ["{", "S", "L", ":"]:
+                print(f"c:{c}")
+                sl_index += 1
             buf += c
-            # print(f"c:{c}")
             if buf[-4:] == "{SL:":
                 # "{SL:"を消す
                 buf = buf[:-4]
-                # print(f"buf:{buf}")
                 # in SL tag loop
-                
                 while True:
-                    # print(f">>:{c}")
                     j += 1
                     c = sentence[j]
                     if c == "}":
                         break
                     else:
                         buf += c
-                # print(f"c=?:{c}, buf:{buf}")
-                # j += 1
-                # j -= 1
+                        # add sl index
+                        print(f"c:{c}")
+                        sl_pos[i].append(sl_index)
+                        sl_index += 1
             j += 1
+        plane_sentences.append(buf)
         print(f"buf:{buf}")
             
 
@@ -202,8 +202,10 @@ if __name__ == '__main__':
 
     # --------------- make full sentence and sl exitst number in sentence --------------- # 
     """
-    test_sentence = ["こんにちは,{SL:slのタグのみ}あるよ","ふたつめの文だよ{SL:途中に一つ}，その後に{SL:二つ目}あるよ"]
+    test_sentence = ["こんにちは,{SL:slのタグのみ}あるよ","ふたつめの文だよ{SL:途中に一つ}，その後に{SL:二つ目}あるよ．あ{SL:とこれは三つめ}"]
     plane, sl_pos = get_overall_sentence_and_sl_num(test_sentence)
-    # print(f"plane:{plane}")
-    # print(f"sl_pos:{sl_pos}")
-    
+    print(f"plane:{plane}")
+    print(f"sl_pos:{sl_pos}")
+    for j,sentence in enumerate(plane):
+        for i in sl_pos[j]:
+            print(sentence[i])
