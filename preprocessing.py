@@ -126,7 +126,7 @@ def get_overall_sentence_and_sl_num(sentence_list):
             # c: character
             c = sentence[j]
             if c not in ["{", "S", "L", ":"]:
-                print(f"c:{c}")
+                # print(f"c:{c}")
                 sl_index += 1
             buf += c
             if buf[-4:] == "{SL:":
@@ -141,27 +141,42 @@ def get_overall_sentence_and_sl_num(sentence_list):
                     else:
                         buf += c
                         # add sl index
-                        print(f"c:{c}")
+                        # print(f"c:{c}")
                         sl_pos[i].append(sl_index)
                         sl_index += 1
             j += 1
         plane_sentences.append(buf)
-        print(f"buf:{buf}")
+        # print(f"buf:{buf}")
             
-
-
-
     # return no SL tag sentences and sl_position
     return plane_sentences, sl_pos
+
+
+# 表層形を抽出する関数get_surface
+def get_surface(sentence):
+    # 1文の形態素解析結果(表層形\t品詞,品詞細分類1,品詞細分類2,品詞細分類3,活用型,活用形,原形,読み,発音)を連結リストとして取得
+    m = tagger.parseToNode(sentence)
+    # リストで返す
+    surfaces = []
+    while m:
+        # stat = m.feature.split(",")[0]
+        # print(m.feature)
+        surfaces.append(m.surface)
+        # 連結リストの次を指定して上書きする必要がある?
+        m = m.next
+    return surfaces
+
+
 # main関数
 if __name__ == '__main__':
     import tgt
     import re
-
+    import MeCab
+    tagger = MeCab.Tagger()
     # --------------- remove tags --------------- #
     """
     # marge_SL function
-    filename = "./test_SL_merge.TextGrid"
+    filename = "./data/test_SL_merge.TextGrid"
     tier_name = "utterance"
 
     # # 結合するため，include_empty_interval=Trueで空のインターバルを取得する
@@ -179,7 +194,7 @@ if __name__ == '__main__':
     # --------------- marge SL interval --------------- #
     
     # marge SL tier
-    filename = "./remove_tags_test.TextGrid"
+    filename = "./data/remove_tags_test.TextGrid"
     tier_name = "utterance"
     remove_textGrid = tgt.io.read_textgrid(filename=filename, encoding='utf-8', include_empty_intervals=True)
     marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=remove_textGrid.get_tier_by_name(name=tier_name), marge_tag_start="{SL:", marge_tag_end="}")
@@ -191,7 +206,7 @@ if __name__ == '__main__':
 
     # ---------------  TextGrid to sentence --------------- #
 
-    filename = "./marge_SL_utterance_result.TextGrid"
+    filename = "./data/marge_SL_utterance_result.TextGrid"
     tier_name = "utterance"
     sl_marged_textGrid = tgt.io.read_textgrid(filename=filename, encoding='utf-8', include_empty_intervals=True)
     setence_list = TextGrid_to_sentence_list(textGrid=sl_marged_textGrid, taget_tier=tier_name)
@@ -202,10 +217,30 @@ if __name__ == '__main__':
 
     # --------------- make full sentence and sl exitst number in sentence --------------- # 
     """
-    test_sentence = ["こんにちは,{SL:slのタグのみ}あるよ","ふたつめの文だよ{SL:途中に一つ}，その後に{SL:二つ目}あるよ．あ{SL:とこれは三つめ}"]
-    plane, sl_pos = get_overall_sentence_and_sl_num(test_sentence)
+    sentences = []
+    with open("test_sentences.txt", "r", encoding="utf-8") as f:
+        # print(f.read())
+        for line in f:
+            # per line
+            sentences.append(line.rstrip("\n"))
+    print(sentences)
+
+    # sentences = ["こんにちは,{SL:slのタグのみ}あるよ","ふたつめの文だよ{SL:途中に一つ}，その後に{SL:二つ目}あるよ．あ{SL:とこれは三つめ}"]
+    
+    plane, sl_pos = get_overall_sentence_and_sl_num(sentences)
+    print(f"original:{sentences}")
     print(f"plane:{plane}")
     print(f"sl_pos:{sl_pos}")
-    for j,sentence in enumerate(plane):
-        for i in sl_pos[j]:
-            print(sentence[i])
+    # for j,sentence in enumerate(plane):
+    #     for i in sl_pos[j]:
+    #         print(sentence[i])
+
+    
+    # morpheme_list = []
+    # # for文でリストを1行ずつ読む
+    # for sentence in plane:
+    #     # 1文の形態素解析結果(表層形\t品詞,品詞細分類1,品詞細分類2,品詞細分類3,活用型,活用形,原形,読み,発音)を連結リストとして取得
+    #     # get_surfaceを使って形態素解析を行って，表層形のリストを作る
+    #     print(get_surface(sentence))
+    #     # morpheme_list.extend()
+    # # print(morpheme_list)
