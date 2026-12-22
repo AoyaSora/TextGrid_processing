@@ -36,18 +36,18 @@ sl_num = [6,7,17]
 # MeCabによる出力をcsvで保存
 m = tagger.parseToNode(sentence)
 surfaces = []
+result = []
 while m:
     sur = m.surface
+    features = m.feature.split(",")
+    # print(features)
     # print(m.surface, m.feature)
-    part_of_speech = m.feature.split(",")[0]
+    part_of_speech = features[0]
     # print(f"m.feature:{m.feature}")
     # get surface list
-    if sur != '': surfaces.append(sur)
-    if part_of_speech == "名詞":
-        # print(f"名詞:{sur}")
-        "hello"
+    result.append([m.surface] + features)
     m = m.next
-
+print(result)
 """# test 
 print(surfaces)
 print(len(surfaces))
