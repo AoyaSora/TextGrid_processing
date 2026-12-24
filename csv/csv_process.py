@@ -24,13 +24,13 @@ while m:
 # 表層形\t品詞,品詞細分類1,品詞細分類2,品詞細分類3,活用型,活用形,原形,読み,発音
 row_header = ["表層形","品詞","品詞細分類1","品詞細分類2","品詞細分類3","活用型","活用形","原形","読み","発音","SL文字出現数"]
 # 作成方法
-with open("./csv/output.csv", mode="w", encoding="utf-8", newline="") as f:
+with open("./csv/morpheme_with_sl.csv", mode="w", encoding="utf-8", newline="") as f:
     writer = csv.writer(f)
     writer.writerow(row_header)
 
 
 # 追記方法
-f = open("./csv/output.csv", mode="a", newline="")
+f = open("./csv/morpheme_with_sl.csv", mode="a", newline="")
 writer = csv.writer(f)
 # 追加したいデータリスト
 # i = 0
@@ -53,7 +53,7 @@ f.close()
 
 
 # 取得方法
-with open("./csv/output.csv", mode="r", encoding="utf-8", newline="") as f:
+with open("./csv/morpheme_with_sl.csv", mode="r", encoding="utf-8", newline="") as f:
     reader = csv.reader(f)
     header = next(reader) # headerを飛ばしたい場合
     # print(f"length of reader:{len(reader)}")
