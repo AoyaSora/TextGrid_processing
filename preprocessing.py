@@ -229,9 +229,12 @@ if __name__ == '__main__':
     # sentences = ["こんにちは,{SL:slのタグのみ}あるよ","ふたつめの文だよ{SL:途中に一つ}，その後に{SL:二つ目}あるよ．あ{SL:とこれは三つめ}"]
     
     plane, sl_pos = get_overall_sentence_and_sl_num(sentences)
-    print(f"original:{sentences}")
-    print(f"plane:{plane}")
-    print(f"sl_pos:{sl_pos}")
+    # print(f"original:{sentences}")
+    # print(f"plane:{plane}")
+    # print(f"sl_pos:{sl_pos}")
+    
+
+
 
     # fileとheader作成
     header = ["sentence", "sl_pos"]
@@ -243,7 +246,7 @@ if __name__ == '__main__':
     with open("./sentence_with_sl_pos.csv", mode="a", newline="") as f:
         writer = csv.writer(f)
         for sentence,sl in zip(plane,sl_pos):
-            writer.writerow(sentence + sl)
+            writer.writerow([sentence, sl])
     f.close()
 
     # 

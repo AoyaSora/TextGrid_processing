@@ -39,5 +39,34 @@ with open("./csv/morpheme_with_sl.csv", mode="r", encoding="utf-8", newline="") 
 f.close()
 
 # 確認
-# print(f"corpus_dict:{corpus_dict}")
-# print(f"sl_dict:{sl_dict}")
+print(f"corpus_dict:{corpus_dict}")
+print(f"sl_dict:{sl_dict}")
+
+# ---------- 日本語評価極性辞書と照らし合わせる ----------
+# 日本語評価極性辞書(noun.csv)を辞書型で受け取る
+noun_dict = {}
+with open("./csv/noun.csv", mode="r", encoding="utf-8",) as f:
+    reader = csv.reader(f)
+    header = next(reader)
+
+    # 各行を辞書型でまとめる
+    for row in reader:
+        noun_dict[row[0]] = row[1]
+f.close()
+
+# noun_dictを用いて，corpus_dictとsl_dictに含まれる単語の極性を調べる
+# corpus全体をjson(辞書)で保存
+# [
+# 名詞: [極性, 単語出現数],
+# 名詞: [極性, 単語出現数],
+# ]
+corpus_polarity = {}
+for m in corpus_dict:
+    # print(f"m:{m}")
+    if m in noun_dict:
+        # 極性を辞書から持ってくる
+        polarity = noun_dict[m]
+    else:
+        polarity = None
+    corpus_polarity[m] = [polarity, corpus_dict[m]]
+    
