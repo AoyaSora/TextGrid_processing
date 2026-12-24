@@ -175,9 +175,10 @@ if __name__ == '__main__':
     import MeCab
     tagger = MeCab.Tagger()
     # --------------- remove tags --------------- #
-    """
+  
     # marge_SL function
     filename = "./data/test_SL_merge.TextGrid"
+    removed_tag_filename = "./data/remove_tags_test.TextGrid"
     tier_name = "utterance"
 
     # # 結合するため，include_empty_interval=Trueで空のインターバルを取得する
@@ -189,77 +190,65 @@ if __name__ == '__main__':
     remove_tag_tier = remove_tags(textgrid=original_textgrid, target_tier_name=tier_name, simple_tags=remove_simple_tags, complex_tags=remove_complex_tags)
     remove_textGrid = tgt.core.TextGrid()
     remove_textGrid.add_tier(remove_tag_tier)
-    tgt.io.write_to_file(remove_textGrid, f"./remove_tags_test.TextGrid")
+    tgt.io.write_to_file(remove_textGrid, f"./{removed_tag_filename}")
     
 
     # --------------- marge SL interval --------------- #
     
     # marge SL tier
-    filename = "./data/remove_tags_test.TextGrid"
+    filename = removed_tag_filename
+    marged_filename = "./data/marge_SL_utterance_result.TextGrid"
     tier_name = "utterance"
     remove_textGrid = tgt.io.read_textgrid(filename=filename, encoding='utf-8', include_empty_intervals=True)
     marged_tier, each_loop_Grid = marge_SL_utterance(utterance_tier=remove_textGrid.get_tier_by_name(name=tier_name), marge_tag_start="{SL:", marge_tag_end="}")
     marge_sl_textGrid = tgt.core.TextGrid()
     marge_sl_textGrid.add_tier(marged_tier)
-    tgt.io.write_to_file(marge_sl_textGrid, f"./marge_SL_utterance_result.TextGrid")
+    tgt.io.write_to_file(marge_sl_textGrid, f"{marged_filename}")
     # tgt.io.write_to_file(each_loop_Grid, f"./margeå_SL_utterance_test.TextGrid")
 
 
     # ---------------  TextGrid to sentence --------------- #
 
-    filename = "./data/marge_SL_utterance_result.TextGrid"
+    filename = marged_filename
     tier_name = "utterance"
+    sentence_and_sl_filename = "./data/test_sentences.txt"
     sl_marged_textGrid = tgt.io.read_textgrid(filename=filename, encoding='utf-8', include_empty_intervals=True)
     setence_list = TextGrid_to_sentence_list(textGrid=sl_marged_textGrid, taget_tier=tier_name)
 
-    with open("test_sentences.txt","w", encoding="utf-8") as f:
+    with open(sentence_and_sl_filename, "w", encoding="utf-8") as f:
         for line in setence_list:
             f.write(line + "\n")
-    """
+  
     # --------------- make full sentence and sl exitst number in sentence --------------- # 
 
     sentences = []
-    with open("./data/test_sentences.txt", "r", encoding="utf-8") as f:
+    with open(sentence_and_sl_filename, "r", encoding="utf-8") as f:
         # print(f.read())
         for line in f:
             # per line
             sentences.append(line.rstrip("\n"))
-    print(sentences)
+    # print(sentences)
 
     # sentences = ["こんにちは,{SL:slのタグのみ}あるよ","ふたつめの文だよ{SL:途中に一つ}，その後に{SL:二つ目}あるよ．あ{SL:とこれは三つめ}"]
     
     plane, sl_pos = get_overall_sentence_and_sl_num(sentences)
-    # print(f"original:{sentences}")
-    # print(f"plane:{plane}")
-    # print(f"sl_pos:{sl_pos}")
-    
 
 
-
+    # ----- csvファイル作成 -----
+    # sentence_with_sl file name
+    sentence_with_sl_file = "./csv/sentence_with_sl_pos.csv"
     # fileとheader作成
     header = ["sentence", "sl_pos"]
-    with open("./sentence_with_sl_pos.csv", mode="w", encoding="utf-8", newline="") as f:
+    with open(sentence_with_sl_file, mode="w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(header)
     f.close()
     # 追加
-    with open("./sentence_with_sl_pos.csv", mode="a", newline="") as f:
+    with open(sentence_with_sl_file, mode="a", newline="") as f:
         writer = csv.writer(f)
         for sentence,sl in zip(plane,sl_pos):
             writer.writerow([sentence, sl])
     f.close()
 
-    # 
-    # for j,sentence in enumerate(plane):
-    #     for i in sl_pos[j]:
-    #         print(sentence[i])
 
-    
-    # morpheme_list = []
-    # # for文でリストを1行ずつ読む
-    # for sentence in plane:
-    #     # 1文の形態素解析結果(表層形\t品詞,品詞細分類1,品詞細分類2,品詞細分類3,活用型,活用形,原形,読み,発音)を連結リストとして取得
-    #     # get_surfaceを使って形態素解析を行って，表層形のリストを作る
-    #     print(get_surface(sentence))
-    #     # morpheme_list.extend()
-    # # print(morpheme_list)
+    # This output is sentence and sl_position array by sentence_with_sl_pos.csv

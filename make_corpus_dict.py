@@ -17,6 +17,7 @@ def add_dict(m, d):
         # not exist
         d[m] = 1
 
+# target_d: 評価極性辞書と照らし合わせたい辞書, polarity_d:評価極性辞書
 def get_dict_polarity(target_d, polarity_d):
     target_polarity = {}
     for m in target_d:
@@ -28,6 +29,28 @@ def get_dict_polarity(target_d, polarity_d):
             polarity = None
         target_polarity[m] = [polarity, target_d[m]]
     return target_polarity
+
+# m_pol_n_dict: 形態素，極性情報，出現回数を記録した辞書
+def calculate_pne(m_pol_n_dict):
+    # p(positive), n(negative), e(neutral), non(doesn't exist in dict)
+    p = 0
+    n = 0
+    e = 0
+    non = 0
+
+    # sum
+    for key, value in m_pol_n_dict.items():
+        match value[0]:
+            case "p":
+                p += value[1]
+            case "n":
+                n += value[1]
+            case "e":
+                e += value[1]
+            case _:
+                non += value[1]
+    return [p, n, e, non]
+
 
 import csv
 import ast
@@ -83,6 +106,10 @@ f.close()
 #     corpus_polarity[m] = [polarity, corpus_dict[m]]
 corpus_polarity = get_dict_polarity(corpus_dict, noun_dict)
 sl_polarity = get_dict_polarity(sl_dict, noun_dict)
-print("")
-print(f"corpus_dict:{corpus_dict}")
-print(f"sl_polarity:{sl_polarity["デブ"][0]}")
+# print("")
+# print(f"corpus_polarity:{corpus_polarity}")
+# print(f"sl_polarity:{sl_polarity["デブ"][0]}")
+
+
+result = calculate_pne(corpus_polarity)
+# print(f"result:{result}")
