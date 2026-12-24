@@ -62,5 +62,5 @@ with open("./csv/output.csv", mode="r", encoding="utf-8", newline="") as f:
         # print(row[10])
         # SLが含まれている形態素の基本形のみ
         if (int)(row[10]) > 0:
-            print(f"SL出現単語]{row[7]}")
-        
+            print(f"SL出現単語:{row[7]}")
+    

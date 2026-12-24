@@ -1,3 +1,9 @@
+"""
+mecabの前処理
+辞書を使える形にする．
+- 全角の数字どうしよう
+- 欲しいのは名詞と極性だけ．それぞれをなんかで区切ってこの二つを出力する
+"""
 import unicodedata
 
 def pad_east_asian(text, width):
