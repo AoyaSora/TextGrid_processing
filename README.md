@@ -58,3 +58,14 @@ SL出現文字数を見て，SL辞書に追加
 
 5. 評価極性辞書と辞書でポジティブネガティブを計算\
 それぞれ[名詞，極性，単語出現数]で作る，
+
+
+### プログラム実行手順
+1. preprocessing.py\
+出力: sentence_with_sl_pos.csv: テキストとSLの場所を対応付け
+1. sentence_sl_list.pyはpreprocesing.pyで作成したcsvを作るのと同じことをしている
+1. morpheme_with_sl.pyで形態素解析しその結果を出力\
+出力: morheme_with_sl.csv: 形態素とSLの対応づけ(SL出現文字数が0以上なら含まれている)
+1. noun.pyで日本語評価極性辞書のcsvデータを作成
+出力: noun.csv
+1. make_corpus_dict.pyで，morpheme_with_sl.csvとnoun.csvを用いて分析
