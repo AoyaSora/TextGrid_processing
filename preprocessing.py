@@ -147,7 +147,7 @@ def get_overall_sentence_and_sl_num(sentence_list):
             j += 1
         plane_sentences.append(buf)
         # print(f"buf:{buf}")
-            
+
     # return no SL tag sentences and sl_position
     return plane_sentences, sl_pos
 
@@ -171,6 +171,7 @@ def get_surface(sentence):
 if __name__ == '__main__':
     import tgt
     import re
+    import csv
     import MeCab
     tagger = MeCab.Tagger()
     # --------------- remove tags --------------- #
@@ -214,11 +215,11 @@ if __name__ == '__main__':
     with open("test_sentences.txt","w", encoding="utf-8") as f:
         for line in setence_list:
             f.write(line + "\n")
-
-    # --------------- make full sentence and sl exitst number in sentence --------------- # 
     """
+    # --------------- make full sentence and sl exitst number in sentence --------------- # 
+
     sentences = []
-    with open("test_sentences.txt", "r", encoding="utf-8") as f:
+    with open("./data/test_sentences.txt", "r", encoding="utf-8") as f:
         # print(f.read())
         for line in f:
             # per line
@@ -231,6 +232,21 @@ if __name__ == '__main__':
     print(f"original:{sentences}")
     print(f"plane:{plane}")
     print(f"sl_pos:{sl_pos}")
+
+    # fileとheader作成
+    header = ["sentence", "sl_pos"]
+    with open("./sentence_with_sl_pos.csv", mode="w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(header)
+    f.close()
+    # 追加
+    with open("./sentence_with_sl_pos.csv", mode="a", newline="") as f:
+        writer = csv.writer(f)
+        for sentence,sl in zip(plane,sl_pos):
+            writer.writerow(sentence + sl)
+    f.close()
+
+    # 
     # for j,sentence in enumerate(plane):
     #     for i in sl_pos[j]:
     #         print(sentence[i])

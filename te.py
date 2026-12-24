@@ -1,4 +1,3 @@
-import tgt
 import MeCab
 tagger = MeCab.Tagger()
 
@@ -17,7 +16,7 @@ print(new_text)
 #         f.write(line + "\n")
 
 # ファイル読み込み
-f = open("./test_sentences.txt", 'r')
+f = open("./data/test_sentences.txt", 'r')
 sentence = ["こんにちは", "どなたかいらっしゃいますか"]
 test_sentence = ["こんにちは,{SL:slのタグのみ}あるよ","ふたつめの文だよ{SL:途中に一つ}，その後に{SL:二つ目}あるよ"]
 # [6-12], [8-12, 18-20]
@@ -57,4 +56,3 @@ while m:
     # 連結リストの次を指定して上書きする必要がある?
     m = m.next
 
-# 
