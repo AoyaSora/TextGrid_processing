@@ -8,14 +8,6 @@ SLに含まれるその他単語辞書
 
 これらの辞書と日本語評価極性辞書を用いてネガティブポジティブを判定する
 """
-import csv
-import ast
-
-# ---------- 形態素結果とSL出現位置を持つmorpheme_with_sl.csvから辞書を作成 ----------
-# 辞書の定義{単語:出現数, 単語:出現数}
-corpus_dict = {}
-sl_dict = {}
-
 # m:morpheme(形態素), d:dict(検索対象辞書)
 def add_dict(m, d):
     if m in d:
@@ -24,6 +16,27 @@ def add_dict(m, d):
     else:
         # not exist
         d[m] = 1
+
+def get_dict_polarity(target_d, polarity_d):
+    target_polarity = {}
+    for m in target_d:
+        # print(f"m:{m}")
+        if m in polarity_d:
+            # 極性を辞書から持ってくる
+            polarity = polarity_d[m]
+        else:
+            polarity = None
+        target_polarity[m] = [polarity, target_d[m]]
+    return target_polarity
+
+import csv
+import ast
+
+
+# ---------- 形態素結果とSL出現位置を持つmorpheme_with_sl.csvから辞書を作成 ----------
+# 辞書の定義{単語:出現数, 単語:出現数}
+corpus_dict = {}
+sl_dict = {}
 
 with open("./csv/morpheme_with_sl.csv", mode="r", encoding="utf-8", newline="") as f:
     reader = csv.reader(f)
@@ -34,13 +47,12 @@ with open("./csv/morpheme_with_sl.csv", mode="r", encoding="utf-8", newline="") 
         add_dict(m, corpus_dict)
         # SLが含まれている形態素の基本形のみ
         if (int)(row[10]) > 0:
-            # print(f"SL出現単語:{row[7]}")
             add_dict(m, sl_dict)
 f.close()
 
 # 確認
-print(f"corpus_dict:{corpus_dict}")
-print(f"sl_dict:{sl_dict}")
+# print(f"corpus_dict:{corpus_dict}")
+# print(f"sl_dict:{sl_dict}")
 
 # ---------- 日本語評価極性辞書と照らし合わせる ----------
 # 日本語評価極性辞書(noun.csv)を辞書型で受け取る
@@ -60,13 +72,17 @@ f.close()
 # 名詞: [極性, 単語出現数],
 # 名詞: [極性, 単語出現数],
 # ]
-corpus_polarity = {}
-for m in corpus_dict:
-    # print(f"m:{m}")
-    if m in noun_dict:
-        # 極性を辞書から持ってくる
-        polarity = noun_dict[m]
-    else:
-        polarity = None
-    corpus_polarity[m] = [polarity, corpus_dict[m]]
-    
+# corpus_polarity = {}
+# for m in corpus_dict:
+#     # print(f"m:{m}")
+#     if m in noun_dict:
+#         # 極性を辞書から持ってくる
+#         polarity = noun_dict[m]
+#     else:
+#         polarity = None
+#     corpus_polarity[m] = [polarity, corpus_dict[m]]
+corpus_polarity = get_dict_polarity(corpus_dict, noun_dict)
+sl_polarity = get_dict_polarity(sl_dict, noun_dict)
+print("")
+print(f"corpus_dict:{corpus_dict}")
+print(f"sl_polarity:{sl_polarity["デブ"][0]}")
