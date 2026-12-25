@@ -11,7 +11,7 @@ item []:
         name = "utterance" 
         xmin = 0 
         xmax = 100 
-        intervals: size = 32 
+        intervals: size = 36 
         intervals [1]:
             xmin = 0 
             xmax = 1.1556197032794813 
@@ -138,6 +138,22 @@ item []:
             text = "{breath}発話とbreath" 
         intervals [32]:
             xmin = 86.90741666195106 
+            xmax = 90.4797251944565 
+            text = "" 
+        intervals [33]:
+            xmin = 90.4797251944565 
+            xmax = 92.85872783985471 
+            text = "邪智暴虐" 
+        intervals [34]:
+            xmin = 92.85872783985471 
+            xmax = 94.30216764717495 
+            text = "" 
+        intervals [35]:
+            xmin = 94.30216764717495 
+            xmax = 97.0286650610021 
+            text = "邪智暴虐" 
+        intervals [36]:
+            xmin = 97.0286650610021 
             xmax = 100 
             text = "" 
     item [2]:

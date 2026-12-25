@@ -1,0 +1,94 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0 
+xmax = 100 
+tiers? <exists> 
+size = 3 
+item []: 
+    item [1]:
+        class = "IntervalTier" 
+        name = "utterance" 
+        xmin = 0 
+        xmax = 100 
+        intervals: size = 15 
+        intervals [1]:
+            xmin = 0 
+            xmax = 3.2653689738224028 
+            text = "" 
+        intervals [2]:
+            xmin = 3.2653689738224028 
+            xmax = 3.8801674102736214 
+            text = "追加の豪" 
+        intervals [3]:
+            xmin = 3.8801674102736214 
+            xmax = 5.4305286848027805 
+            text = "{SL:華絢爛邪智暴}" 
+        intervals [4]:
+            xmin = 5.4305286848027805 
+            xmax = 7.061081059738619 
+            text = "虐テキストグリッド" 
+        intervals [5]:
+            xmin = 7.061081059738619 
+            xmax = 8.157026098629922 
+            text = "" 
+        intervals [6]:
+            xmin = 8.157026098629922 
+            xmax = 10.589489477632567 
+            text = "{SL:いじめ不可逆}" 
+        intervals [7]:
+            xmin = 10.589489477632567 
+            xmax = 13.04868322343744 
+            text = "" 
+        intervals [8]:
+            xmin = 13.04868322343744 
+            xmax = 14.946539266395547 
+            text = "{laugh}" 
+        intervals [9]:
+            xmin = 14.946539266395547 
+            xmax = 19.651083823587477 
+            text = "" 
+        intervals [10]:
+            xmin = 19.651083823587477 
+            xmax = 22.217199036601258 
+            text = "テストダメだった" 
+        intervals [11]:
+            xmin = 22.217199036601258 
+            xmax = 28.8249480120395 
+            text = "" 
+        intervals [12]:
+            xmin = 28.8249480120395 
+            xmax = 31.43150833296924 
+            text = "{SL:暁光}" 
+        intervals [13]:
+            xmin = 31.43150833296924 
+            xmax = 35.78855812173222 
+            text = "(? あんえお)だぜ" 
+        intervals [14]:
+            xmin = 35.78855812173222 
+            xmax = 38.54178590236159 
+            text = "{SL:でかい}" 
+        intervals [15]:
+            xmin = 38.54178590236159 
+            xmax = 100 
+            text = "" 
+    item [2]:
+        class = "IntervalTier" 
+        name = "laugh" 
+        xmin = 0 
+        xmax = 100 
+        intervals: size = 1 
+        intervals [1]:
+            xmin = 0 
+            xmax = 100 
+            text = "" 
+    item [3]:
+        class = "IntervalTier" 
+        name = "call" 
+        xmin = 0 
+        xmax = 100 
+        intervals: size = 1 
+        intervals [1]:
+            xmin = 0 
+            xmax = 100 
+            text = "" 

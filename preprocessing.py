@@ -172,12 +172,22 @@ if __name__ == '__main__':
     import tgt
     import re
     import csv
+    import sys
+    from pathlib import Path
     import MeCab
     tagger = MeCab.Tagger()
+
+    # --------------- get command line argument --------------- #
+    if len(sys.argv) < 2:
+        print("usage: python preprocessing.py <filename>")
+        sys.exit()
+    filename = sys.argv[1]
+
+
+
     # --------------- remove tags --------------- #
-  
     # marge_SL function
-    filename = "./data/test_SL_merge.TextGrid"
+    # filename = "./data/test_SL_merge.TextGrid"
     removed_tag_filename = "./data/remove_tags_test.TextGrid"
     tier_name = "utterance"
 
@@ -237,12 +247,14 @@ if __name__ == '__main__':
     # ----- csvファイル作成 -----
     # sentence_with_sl file name
     sentence_with_sl_file = "./csv/sentence_with_sl_pos.csv"
-    # fileとheader作成
-    header = ["sentence", "sl_pos"]
-    with open(sentence_with_sl_file, mode="w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(header)
-    f.close()
+    path = Path(sentence_and_sl_filename)
+    if not path.is_file():   
+        # fileとheader作成
+        header = ["sentence", "sl_pos"]
+        with open(sentence_with_sl_file, mode="w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(header)
+        f.close()
     # 追加
     with open(sentence_with_sl_file, mode="a", newline="") as f:
         writer = csv.writer(f)

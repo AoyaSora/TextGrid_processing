@@ -67,10 +67,11 @@ with open("./csv/morpheme_with_sl.csv", mode="r", encoding="utf-8", newline="") 
     
     for row in reader:
         m = row[0]
-        add_dict(m, corpus_dict)
-        # SLが含まれている形態素の基本形のみ
-        if (int)(row[-1]) > 0:
-            add_dict(m, sl_dict)
+        if row[1] == "名詞":
+            add_dict(m, corpus_dict)
+            # SLが含まれている形態素の基本形のみ
+            if (int)(row[-1]) > 0:
+                add_dict(m, sl_dict)
 f.close()
 
 # 確認

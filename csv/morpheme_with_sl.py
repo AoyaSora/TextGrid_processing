@@ -86,6 +86,7 @@ f.close()
 
 
 # 取得方法
+"""
 with open("./csv/morpheme_with_sl.csv", mode="r", encoding="utf-8", newline="") as f:
     reader = csv.reader(f)
     header = next(reader) # headerを飛ばしたい場合
@@ -105,3 +106,4 @@ with open("./csv/morpheme_with_sl.csv", mode="r", encoding="utf-8", newline="") 
                 print(f"未知，数などの形態素結果が短いSL:{row[0]}")
             else:
                 print(row[0])
+"""
