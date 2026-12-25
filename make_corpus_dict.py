@@ -117,4 +117,4 @@ dict_to_csv.make_csv_by_dict(output="./result/corpus_polarity.csv",data=corpus_p
 dict_to_csv.make_csv_by_dict(output="./result/sl_polarity.csv",data=sl_polarity,head_name=["word","pol_and_count"])
 
 result = calculate_pne(corpus_polarity)
-print(f"result:{result}")
+print(f"result p, n, e, None:{result}")
