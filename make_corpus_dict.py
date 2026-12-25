@@ -54,7 +54,7 @@ def calculate_pne(m_pol_n_dict):
 
 import csv
 import ast
-
+from test_code import dict_to_csv
 
 # ---------- 形態素結果とSL出現位置を持つmorpheme_with_sl.csvから辞書を作成 ----------
 # 辞書の定義{単語:出現数, 単語:出現数}
@@ -69,7 +69,7 @@ with open("./csv/morpheme_with_sl.csv", mode="r", encoding="utf-8", newline="") 
         m = row[0]
         add_dict(m, corpus_dict)
         # SLが含まれている形態素の基本形のみ
-        if (int)(row[10]) > 0:
+        if (int)(row[-1]) > 0:
             add_dict(m, sl_dict)
 f.close()
 
@@ -107,9 +107,13 @@ f.close()
 corpus_polarity = get_dict_polarity(corpus_dict, noun_dict)
 sl_polarity = get_dict_polarity(sl_dict, noun_dict)
 # print("")
-# print(f"corpus_polarity:{corpus_polarity}")
+print(f"corpus_polarity:{corpus_polarity}")
+print(f"sl_polarity:{sl_polarity}")
 # print(f"sl_polarity:{sl_polarity["デブ"][0]}")
 
+# save as csv
+dict_to_csv.make_csv_by_dict(output="./result/corpus_polarity.csv",data=corpus_polarity,head_name=["word","pol_and_count"])
+dict_to_csv.make_csv_by_dict(output="./result/sl_polarity.csv",data=sl_polarity,head_name=["word","pol_and_count"])
 
 result = calculate_pne(corpus_polarity)
-# print(f"result:{result}")
+print(f"result:{result}")
